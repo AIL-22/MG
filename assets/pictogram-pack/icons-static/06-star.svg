@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><g class="ic" stroke-linecap="round" stroke-linejoin="round">
+<g class="sw">
+<polygon stroke-width="8" fill="#ffc107" stroke="#ffc107" points="100,22 122,76 180,80 136,118 150,176 100,145 50,176 64,118 20,80 78,76" />
+<polygon fill="#ffe082" stroke="#ffe082" stroke-width="4" transform="translate(100 110) scale(.5) translate(-100 -110)" points="100,22 122,76 180,80 136,118 150,176 100,145 50,176 64,118 20,80 78,76" />
+</g>
+<g transform="translate(30 34)" />
+<g transform="translate(172 36)" />
+<g transform="translate(168 150)" />
+</g></svg>

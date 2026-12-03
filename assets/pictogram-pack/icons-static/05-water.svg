@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><g class="ic" stroke-linecap="round" stroke-linejoin="round">
+<g fill="none" stroke="#4fc3f7" stroke-width="10" />
+<g transform="translate(20 0) scale(.8)"><g class="sq">
+<path fill-rule="evenodd" stroke-width="6" fill="#1e88e5" stroke="#1e88e5" d="M100 20C100 20 152 82 152 124C152 153 129 178 100 178C71 178 48 153 48 124C48 82 100 20 100 20ZM72 124C72 142 82 154 96 158L100 148C90 144 84 138 84 124Z" />
+<path fill="#1565c0" d="M50 134C70 124 84 144 100 134C116 124 130 144 150 134C148 162 126 178 100 178C74 178 52 162 50 134Z" />
+<path fill="#bbdefb" d="M72 124C72 142 82 154 96 158L100 148C90 144 84 138 84 124Z" />
+</g></g>
+</g></svg>

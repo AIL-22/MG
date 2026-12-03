@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><g class="ic" stroke-linecap="round" stroke-linejoin="round">
+<g class="bell">
+<path stroke-width="6" fill="#f9a825" stroke="#f9a825" d="M100 22C98 22 96 24 96 28C66 34 52 58 52 88V124L34 146V158H166V146L148 124V88C148 58 134 34 104 28C104 24 102 22 100 22Z" />
+<path fill="none" stroke="#c98a00" stroke-width="10" d="M40 151H160" />
+<path fill="none" stroke="#ffe082" stroke-width="9" d="M70 92C70 72 78 58 94 50" />
+<path class="clap" stroke-width="6" fill="#c98a00" stroke="#c98a00" d="M80 170C84 184 116 184 120 170Z" />
+</g>
+</g></svg>
