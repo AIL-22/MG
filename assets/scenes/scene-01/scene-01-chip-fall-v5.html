@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المشهد الأول v5: سقوط الرقاقة (5 ثوان)</title>
+<style>
+:root{--ink:#eef2f8;--muted:#8d9ab0;--acc:#f9a825;--line:#2a3448;box-sizing:border-box}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#05070c;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;overflow:hidden}
+.vp{position:fixed;inset:0;perspective:900px;perspective-origin:50% 50%;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 40%,#1b2640 0%,#0b1020 55%,#05070c 100%)}
+.world{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.node{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
+.coin{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
+.face{position:absolute;left:-85px;top:-85px;width:170px;height:170px;backface-visibility:hidden}
+.face svg{width:100%;height:100%;display:block}
+.front{transform:translateZ(9px)}
+.back{transform:rotateY(180deg) translateZ(9px)}
+.p{position:absolute;left:-4px;top:-9px;width:8px;height:18px}
+.well{position:absolute;left:-700px;top:-700px;width:1400px;height:1400px;border-radius:50%;
+  border:150px solid #162033;background:radial-gradient(circle,#02060b 0%,#0a2a3c 70%,#0d3a52 100%);
+  transform:rotateX(90deg);opacity:.9}
+.cap{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:0;right:0;text-align:center;font-size:14px;color:var(--muted);pointer-events:none}
+.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;align-items:center;
+  background:rgba(14,18,24,.72);border:1px solid var(--line);border-radius:99px;padding:8px 10px;backdrop-filter:blur(8px)}
+button{font:inherit;font-weight:700;background:var(--acc);color:#3a2a00;border:0;border-radius:99px;padding:9px 18px;cursor:pointer;white-space:nowrap}
+input[type=range]{flex:1;accent-color:var(--acc);direction:ltr}
+#tm{font-size:12px;color:var(--muted);min-width:42px;text-align:center;direction:ltr}
+</style>
+</head>
+<body>
+<div class="vp" id="vp">
+  <div class="world" id="world">
+    <div class="node" id="well" style="transform:translate3d(0,3400px,0)"><div class="well"></div></div>
+    <div class="node" id="chipY"><div class="node" id="spin"><div class="node" id="tilt"><div class="coin" id="coin">
+      <div class="face front" id="front">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <defs><radialGradient id="fg" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ffc24d"/><stop offset="1" stop-color="#ee8c00"/></radialGradient></defs>
+          <circle cx="100" cy="100" r="100" fill="url(#fg)"/>
+          <g fill="#fde8b8" transform="translate(100 100)">
+            <rect x="-13" y="-98" width="26" height="28" rx="5"/>
+            <rect x="-13" y="-98" width="26" height="28" rx="5" transform="rotate(60)"/>
+            <rect x="-13" y="-98" width="26" height="28" rx="5" transform="rotate(120)"/>
+            <rect x="-13" y="-98" width="26" height="28" rx="5" transform="rotate(180)"/>
+            <rect x="-13" y="-98" width="26" height="28" rx="5" transform="rotate(240)"/>
+            <rect x="-13" y="-98" width="26" height="28" rx="5" transform="rotate(300)"/>
+          </g>
+          <circle cx="100" cy="100" r="62" fill="none" stroke="#fde8b8" stroke-width="6"/>
+          <path d="M58 78A50 50 0 0 1 82 54" fill="none" stroke="#ffe3a0" stroke-width="7" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div></div></div></div>
+  </div>
+</div>
+<div class="cap">المشهد الأول · v5</div>
+<div class="bar">
+  <button id="pp" type="button">إيقاف</button>
+  <input id="sc" type="range" min="0" max="1000" value="0" aria-label="الزمن">
+  <span id="tm">0.0s</span>
+  <button id="re" type="button">إعادة</button>
+</div>
+<script>
+(function(){
+  var world=document.getElementById('world'),chipY=document.getElementById('chipY'),
+      spin=document.getElementById('spin'),tilt=document.getElementById('tilt'),
+      coin=document.getElementById('coin'),front=document.getElementById('front');
+
+  /* بناء الرقاقة: الوجه الخلفي + 72 لوحة للحافة (من casino-chip-3d.html) */
+  var back=front.cloneNode(true);back.removeAttribute('id');back.className='face back';
+  var df=back.querySelector('defs');if(df)df.parentNode.removeChild(df);
+  coin.appendChild(back);
+  for(var i=0;i<72;i++){
+    var th=i*5,d=Math.abs(((th+30)%60)-30),f=.8+.2*Math.cos((th-315)*Math.PI/180);
+    var b=d<=5?[253,232,184]:[229,138,0];
+    var p=document.createElement('div');p.className='p';
+    p.style.background='rgb('+Math.round(b[0]*f)+','+Math.round(b[1]*f)+','+Math.round(b[2]*f)+')';
+    p.style.transform='rotateZ('+th+'deg) translateY(-85px) rotateX(90deg)';
+    coin.appendChild(p);
+  }
+
+  /* معاملات المشهد */
+  var T=5,        /* مدة المشهد بالثواني (كانت 7) */
+      G=196,      /* تسارع السقوط: 100*(7/5)^2 ليبقى مسار السقوط ولقطة النهاية كما في v3 */
+      Y0=-900,    /* ارتفاع بداية الرقاقة فوق مستوى الكاميرا */
+      Z0=9000,    /* بعد الكاميرا الابتدائي: أبعد من v2 (4500) فتبدأ الرقاقة أصغر بالنصف (~17px) */
+      R0=-900,R1=450; /* فرق الارتفاع بين الرقاقة والكاميرا: فوقها ثم تحتها */
+
+  /* حركة قطعة نقدية حقيقية: في الهواء تحافظ على سرعة دوران ثابتة (انحفاظ الزخم الزاوي)
+     حول قطر أفقي، فتنقلب طرفاً بطرف في اتجاه واحد فقط بدورات كاملة (N).
+     يضاف ترنّح خفيف (ميلان محور الدوران وتمايله) يتلاشى عند البداية والنهاية،
+     فتنتهي الرقاقة بوجهها للأعلى تماماً. لا عشوائية: الحركة ثابتة في كل تشغيل. */
+  var N=4,        /* دورات كاملة، اتجاه واحد دائماً: 4 خلال 5 ثوان = 0.8 دورة/ث (v3 كانت 6 خلال 7 = 0.86 دورة/ث) */
+      HEAD=28,    /* اتجاه محور الدوران الأفقي (درجات) */
+      WOB=9,      /* أقصى ميلان للمحور بسبب الترنّح (درجات) */
+      WOBF=2;     /* دورات الترنّح الكاملة: 2 خلال 5 ثوان = نفس معدل v3 */
+  function flip(t){return N*360*t/T}                       /* زاوية الانقلاب: خطية = سرعة ثابتة */
+  function wobA(t){var u=t/T;return WOB*Math.sin(Math.PI*u)*Math.sin(2*Math.PI*WOBF*u)}
+  function wobB(t){var u=t/T;return WOB*.6*Math.sin(Math.PI*u)*Math.cos(2*Math.PI*WOBF*u)}
+
+  function ss(x){x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)}
+
+  function render(t){
+    var u=t/T;
+    var cY=Y0+.5*G*t*t;                       /* موضع الرقاقة الرأسي */
+    var r=R0+(R1-R0)*ss((u-.05)/.95);         /* الرقاقة نسبةً للكاميرا */
+    var cy=cY-r;                              /* ارتفاع الكاميرا */
+    var cz=Z0*(1-.5*(u+ss(u)));               /* الكاميرا تتقدم نحو الرقاقة */
+    var raw=Math.atan2(r,Math.max(cz,.001))*180/Math.PI;
+    var pitch=Math.max(-20,Math.min(90,raw*ss(u/.35))); /* أفقي ثم ينحني تدريجياً حتى 90° */
+    world.style.transform='rotateX('+(-pitch)+'deg) translate3d(0px,'+(-cy)+'px,'+(-cz)+'px)';
+    chipY.style.transform='translate3d(0,'+cY+'px,0)';
+    spin.style.transform='rotateY('+HEAD+'deg) rotateZ('+wobA(t)+'deg) rotateY('+wobB(t)+'deg) rotateX('+flip(t)+'deg)';
+    tilt.style.transform='rotateX(90deg)';
+  }
+
+  var t=0,playing=true,last=0;
+  var pp=document.getElementById('pp'),sc=document.getElementById('sc'),tm=document.getElementById('tm');
+  function ui(){sc.value=Math.round(t/T*1000);tm.textContent=t.toFixed(1)+'s'}
+  function tick(now){
+    if(playing){
+      t+=Math.min(.05,(now-last)/1000);
+      if(t>=T){t=T;playing=false;pp.textContent='تشغيل'}
+    }
+    last=now;render(t);ui();requestAnimationFrame(tick);
+  }
+  pp.onclick=function(){
+    if(t>=T)t=0;
+    playing=!playing;pp.textContent=playing?'إيقاف':'تشغيل';
+  };
+  document.getElementById('re').onclick=function(){t=0;playing=true;pp.textContent='إيقاف'};
+  sc.oninput=function(){t=sc.value/1000*T;playing=false;pp.textContent='تشغيل'};
+  requestAnimationFrame(function(n){last=n;tick(n)});
+})();
+</script>
+</body>
+</html>
