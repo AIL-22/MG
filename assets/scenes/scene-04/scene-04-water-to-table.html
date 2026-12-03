@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المشهد الرابع: من سطح الماء إلى سطح الطاولة</title>
+<style>
+:root{--u:calc(min(100vw,62vh)/100);--ink:#eef2f8;--muted:#8d9ab0;--acc:#f9a825;--line:#2a3448;box-sizing:border-box}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#05070c;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;overflow:hidden}
+.vp{position:fixed;inset:0;overflow:hidden}
+.table{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#25805a 0%,#17573e 55%,#0c3326 100%)}
+.water{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#02060b 0%,#04101a 100%)}
+.ctr{position:absolute;left:50%;top:50%;width:0;height:0}
+.r{position:absolute;border-radius:50%;border-style:solid;transform:translate(-50%,-50%);display:none}
+.sh{position:absolute;left:calc(var(--u)*-10.2);top:calc(var(--u)*-14.1);width:calc(var(--u)*22);height:calc(var(--u)*31);border-radius:calc(var(--u)*2.4);background:rgba(0,0,0,.5);filter:blur(calc(var(--u)*.9))}
+.c{position:absolute;left:calc(var(--u)*-11);top:calc(var(--u)*-15.5);width:calc(var(--u)*22);height:calc(var(--u)*31);border-radius:calc(var(--u)*2.4);box-shadow:0 0 0 calc(var(--u)*.08) rgba(0,0,0,.35),0 calc(var(--u)*.15) calc(var(--u)*.4) rgba(0,0,0,.3)}
+.c svg{width:100%;height:100%;display:block;border-radius:inherit}
+.cap{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:0;right:0;text-align:center;font-size:14px;color:var(--muted);pointer-events:none;text-shadow:0 1px 4px #000}
+.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;align-items:center;background:rgba(14,18,24,.72);border:1px solid var(--line);border-radius:99px;padding:8px 10px;backdrop-filter:blur(8px)}
+button{font:inherit;font-weight:700;background:var(--acc);color:#3a2a00;border:0;border-radius:99px;padding:9px 18px;cursor:pointer;white-space:nowrap}
+input[type=range]{flex:1;accent-color:var(--acc);direction:ltr}
+#tm{font-size:12px;color:var(--muted);min-width:42px;text-align:center;direction:ltr}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="lat" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0,0H7M0,0V7" stroke="#6b4fd8" stroke-width=".6" fill="none"/></pattern>
+<symbol id="cb" viewBox="0 0 92 134"><rect width="92" height="134" rx="10" fill="#faf3e0"/><rect x="5" y="5" width="82" height="124" rx="5" fill="#3b1630"/><rect x="10" y="10" width="72" height="114" rx="3" fill="url(#lat)"/><rect x="8" y="8" width="76" height="118" rx="3.5" fill="none" stroke="#f0a63a" stroke-width=".9"/>
+<g id="cm"><circle r="6.2" fill="#3b1630" stroke="#f0a63a" stroke-width=".7"/><circle r="3.4" fill="#f0a63a"/><circle r="1.4" fill="#3b1630"/></g>
+<use href="#cm" x="16" y="16"/><use href="#cm" x="76" y="16"/><use href="#cm" x="16" y="118"/><use href="#cm" x="76" y="118"/>
+<path transform="translate(46 17)" d="M0,-4.5L3.2,0L0,4.5L-3.2,0Z" fill="#f0a63a" stroke="#3b1630" stroke-width=".6"/><path transform="translate(46 117)" d="M0,-4.5L3.2,0L0,4.5L-3.2,0Z" fill="#f0a63a" stroke="#3b1630" stroke-width=".6"/>
+<circle cx="46" cy="67" r="25" fill="#3b1630" stroke="#f0a63a" stroke-width="1.1"/><circle cx="46" cy="67" r="19.5" fill="none" stroke="#faf3e0" stroke-width="1.4" stroke-linecap="round" stroke-dasharray=".01 6.13"/>
+<polygon points="46,50 49.25,59.15 58.02,54.98 53.85,63.75 63,67 53.85,70.25 58.02,79.02 49.25,74.85 46,84 42.75,74.85 33.98,79.02 38.15,70.25 29,67 38.15,63.75 33.98,54.98 42.75,59.15" fill="#f0a63a"/>
+<circle cx="46" cy="67" r="5.2" fill="#512c24" stroke="#faf3e0" stroke-width=".7"/><circle cx="46" cy="67" r="1.8" fill="#f0a63a"/></symbol></defs></svg>
+<div class="vp">
+  <div class="table"></div>
+  <div class="ctr" id="deck"><div class="sh"></div></div>
+  <div class="water" id="water"></div>
+  <div class="ctr" id="rings"></div>
+</div>
+<div class="cap">المشهد الرابع · v1</div>
+<div class="bar">
+  <button id="pp" type="button">إيقاف</button>
+  <input id="sc" type="range" min="0" max="1000" value="0" aria-label="الزمن">
+  <span id="tm">0.0s</span>
+  <button id="re" type="button">إعادة</button>
+</div>
+<script>
+(function(){
+  /* المشهد الرابع: الانتقال من سطح الماء إلى سطح الطاولة
+     يبدأ من لقطة نهاية المشهد الثالث (ماء داكن يملأ الشاشة، كاميرا عمودية ثابتة).
+     1) تموجات أخيرة خافتة تتلاشى  2) الماء يتبدد تدريجياً  3) تظهر طاولة أملس وعليها رزمة أوراق (ظهر الأوراق فقط).
+     الكاميرا ثابتة بلا أي تغيير في الزاوية ولا قطع. الوحدة u = 1% من عرض الإطار (تصميم متجاوب). */
+  var T=6,N=13,deck=document.getElementById('deck'),water=document.getElementById('water'),rg=document.getElementById('rings');
+  function ss(x){x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)}
+  function rnd(i,k){var x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)-.5}
+  var cards=[];
+  for(var i=0;i<N;i++){
+    var c=document.createElement('div');c.className='c';
+    c.innerHTML='<svg viewBox="0 0 92 134"><use href="#cb"/></svg>';
+    var x=-i*.1+rnd(i,1)*.5,y=-i*.14+rnd(i,2)*.5,a=rnd(i,3)*2.8;
+    c.style.transform='translate(calc(var(--u)*'+x.toFixed(2)+'),calc(var(--u)*'+y.toFixed(2)+')) rotate('+a.toFixed(2)+'deg)';
+    deck.appendChild(c);cards.push(c);
+  }
+  var RS=[{d:0,L:1.9,R:56},{d:.35,L:1.9,R:56},{d:.7,L:1.9,R:56}],rings=[];
+  RS.forEach(function(){var e=document.createElement('div');e.className='r';rg.appendChild(e);rings.push(e)});
+  function render(t){
+    water.style.opacity=(1-ss((t-1.6)/2.4)).toFixed(3);
+    deck.style.opacity=ss((t-2.6)/1.6).toFixed(3);
+    var rf=1-ss((t-.9)/1.2);
+    for(var i=0;i<RS.length;i++){
+      var r=RS[i],e=rings[i],tau=t-r.d;
+      if(tau<0||tau>r.L||rf<=0){e.style.display='none';continue}
+      var p=tau/r.L,rad=2+r.R*(1-Math.pow(1-p,2.2)),al=Math.min(1,tau/.15)*Math.pow(1-p,1.3)*.5*rf;
+      e.style.display='block';
+      e.style.width=e.style.height='calc(var(--u)*'+(2*rad).toFixed(2)+')';
+      e.style.borderWidth='calc(var(--u)*'+(.25+.5*(1-p)).toFixed(2)+')';
+      e.style.borderColor='rgba(214,240,255,'+al.toFixed(3)+')';
+    }
+  }
+  var t=0,playing=true,last=0,pp=document.getElementById('pp'),sc=document.getElementById('sc'),tm=document.getElementById('tm');
+  function tick(now){
+    if(playing){t+=Math.min(.05,(now-last)/1000);if(t>=T){t=T;playing=false;pp.textContent='تشغيل'}}
+    last=now;render(t);sc.value=Math.round(t/T*1000);tm.textContent=t.toFixed(1)+'s';requestAnimationFrame(tick);
+  }
+  pp.onclick=function(){if(t>=T)t=0;playing=!playing;pp.textContent=playing?'إيقاف':'تشغيل'};
+  document.getElementById('re').onclick=function(){t=0;playing=true;pp.textContent='إيقاف'};
+  sc.oninput=function(){t=sc.value/1000*T;playing=false;pp.textContent='تشغيل'};
+  requestAnimationFrame(function(n){last=n;tick(n)});
+})();
+</script>
+</body>
+</html>
