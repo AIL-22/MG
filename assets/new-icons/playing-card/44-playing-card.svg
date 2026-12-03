@@ -1,25 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
 <g stroke-linecap="round" stroke-linejoin="round">
-<g transform="rotate(-16 100 100)">
-<rect x="57" y="37" width="94" height="138" rx="8" fill="#cdb892" stroke="#cdb892" stroke-width="6"/>
-<rect x="53" y="31" width="94" height="138" rx="8" fill="#fbf3e2" stroke="#fbf3e2" stroke-width="6"/>
-<g fill="#4a1f2f" stroke="#4a1f2f" stroke-width="6">
-<circle cx="100" cy="82" r="14" stroke="none"/>
-<circle cx="84" cy="108" r="14" stroke="none"/>
-<circle cx="116" cy="108" r="14" stroke="none"/>
-<polygon points="100,100 91,136 109,136"/>
-<line x1="92" y1="77" x2="96" y2="72" stroke="#7a3b52" stroke-width="4"/>
-<g transform="translate(0 0)">
-<g fill="none" stroke-width="5"><polyline points="57,64 64,44 71,64"/><line x1="59.5" y1="58" x2="68.5" y2="58"/></g>
-<circle cx="64" cy="73" r="4" stroke="none"/><circle cx="59.5" cy="80" r="4" stroke="none"/><circle cx="68.5" cy="80" r="4" stroke="none"/>
-<polygon points="64,78 60.5,88 67.5,88" stroke-width="3"/>
-</g>
-<g transform="rotate(180 100 100)">
-<g fill="none" stroke-width="5"><polyline points="57,64 64,44 71,64"/><line x1="59.5" y1="58" x2="68.5" y2="58"/></g>
-<circle cx="64" cy="73" r="4" stroke="none"/><circle cx="59.5" cy="80" r="4" stroke="none"/><circle cx="68.5" cy="80" r="4" stroke="none"/>
-<polygon points="64,78 60.5,88 67.5,88" stroke-width="3"/>
-</g>
-</g>
+<g transform="rotate(-49 100 100)">
+<rect x="53" y="31" width="94" height="138" rx="11" fill="#f6edd9"/>
+<g fill="#3b1c1c" stroke="none"><circle cx="100" cy="99" r="12"/><circle cx="100" cy="84" r="14"/><circle cx="83" cy="99" r="14"/><circle cx="117" cy="99" r="14"/><path d="M94,92 Q95,119.4 85,133 L115,133 Q105,119.4 106,99 Z"/></g>
+<g fill="#3b1c1c" stroke="none"><g fill="none" stroke="#3b1c1c"><line x1="66" y1="47" x2="59.5" y2="60" stroke-width="2.4"/><line x1="66" y1="47" x2="72.5" y2="60" stroke-width="4.6" stroke-linecap="butt"/><line x1="62" y1="55.5" x2="70" y2="55.5" stroke-width="2" stroke-linecap="butt"/><line x1="56.5" y1="60.5" x2="62.5" y2="60.5" stroke-width="2" stroke-linecap="butt"/><line x1="69.5" y1="60.5" x2="75.5" y2="60.5" stroke-width="2" stroke-linecap="butt"/></g><circle cx="66" cy="69.9" r="4.2"/><circle cx="62.4" cy="73.5" r="4.2"/><circle cx="69.6" cy="73.5" r="4.2"/><path d="M64.9,73.5 Q65.9,78.3 62.6,81.5 L69.4,81.5 Q66.1,78.3 67.1,73.5 Z"/></g>
+<g transform="rotate(180 100 100)" fill="#3b1c1c" stroke="none"><g fill="none" stroke="#3b1c1c"><line x1="66" y1="47" x2="59.5" y2="60" stroke-width="2.4"/><line x1="66" y1="47" x2="72.5" y2="60" stroke-width="4.6" stroke-linecap="butt"/><line x1="62" y1="55.5" x2="70" y2="55.5" stroke-width="2" stroke-linecap="butt"/><line x1="56.5" y1="60.5" x2="62.5" y2="60.5" stroke-width="2" stroke-linecap="butt"/><line x1="69.5" y1="60.5" x2="75.5" y2="60.5" stroke-width="2" stroke-linecap="butt"/></g><circle cx="66" cy="69.9" r="4.2"/><circle cx="62.4" cy="73.5" r="4.2"/><circle cx="69.6" cy="73.5" r="4.2"/><path d="M64.9,73.5 Q65.9,78.3 62.6,81.5 L69.4,81.5 Q66.1,78.3 67.1,73.5 Z"/></g>
 </g>
 </g>
 </svg>
