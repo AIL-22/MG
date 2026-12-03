@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رقاقة الكازينو المتحركة</title>
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--text:#18202c;--muted:#7a8699;--acc:#f9a825;--line:#e3e8f0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1218;--card:#171d27;--text:#eef2f8;--muted:#8693a7;--line:#242c3a}}
+:root[data-theme="dark"]{--bg:#0e1218;--card:#171d27;--text:#eef2f8;--muted:#8693a7;--line:#242c3a}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:24px 14px 40px;min-height:100%}
+h1{font-size:22px;margin:4px 0 16px;text-align:center}
+.card{max-width:380px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px 16px 20px;text-align:center;cursor:pointer}
+svg{width:100%;max-width:260px;height:auto;display:block;margin:0 auto;overflow:visible}
+.name{font-weight:700;font-size:20px;margin:14px 0 10px}
+.chips{display:flex;gap:6px;justify-content:center}
+.chips span{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:3px 10px}
+.card[data-p=enter] .c1,.card[data-p=mid] .c2,.card[data-p=exit] .c3{background:var(--acc);border-color:var(--acc);color:#3a2a00}
+.bar{display:flex;justify-content:center;margin-top:18px}
+button{font:inherit;font-weight:700;background:var(--acc);color:#3a2a00;border:0;border-radius:99px;padding:12px 26px;cursor:pointer}
+
+svg [class]{transform-box:fill-box;transform-origin:50% 50%}
+.ic{animation-fill-mode:both}
+[data-p=idle] .ic{transform:scale(0)}
+[data-p=enter] .ic{animation:drop 1s cubic-bezier(.34,1.56,.64,1) both}
+[data-p=exit] .ic{animation:out .65s ease-in both}
+@keyframes drop{from{transform:translateY(-150px) rotate(-220deg) scale(.4)}to{transform:none}}
+@keyframes out{to{transform:translateY(-60px) rotate(260deg) scale(0)}}
+
+.sp{opacity:0}
+[data-p=mid] .bob{animation:bob 1.8s ease-in-out infinite}
+[data-p=mid] .flip{animation:flip 1.8s ease-in-out infinite}
+[data-p=mid] .sp{animation:tw 1.2s ease-in-out infinite}
+[data-p=mid] .s2{animation-delay:.4s}
+[data-p=mid] .s3{animation-delay:.8s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes flip{0%,25%,100%{transform:scaleX(1)}50%{transform:scaleX(.04)}75%{transform:scaleX(1)}}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+</style>
+</head>
+<body>
+<h1>رقاقة الكازينو</h1>
+<div class="card" id="card" data-p="idle">
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<g stroke-linecap="round" stroke-linejoin="round">
+<g class="ic"><g class="bob"><g class="flip">
+<circle cx="100" cy="100" r="78" fill="#f9a825" stroke="#f9a825" stroke-width="6"/>
+<path fill="none" stroke="#c98a00" stroke-width="14" d="M172.9 87.2A74 74 0 0 1 80.8 171.5"/>
+<g fill="none" stroke="#fff8e1" stroke-width="14">
+<line x1="100" y1="30" x2="100" y2="38" transform="rotate(22.5 100 100)"/>
+<line x1="100" y1="30" x2="100" y2="38" transform="rotate(67.5 100 100)"/>
+<line x1="100" y1="30" x2="100" y2="38" transform="rotate(112.5 100 100)"/>
+<line x1="100" y1="30" x2="100" y2="38" transform="rotate(157.5 100 100)"/>
+<line x1="100" y1="30" x2="100" y2="38" transform="rotate(202.5 100 100)"/>
+<line x1="100" y1="30" x2="100" y2="38" transform="rotate(247.5 100 100)"/>
+<line x1="100" y1="30" x2="100" y2="38" transform="rotate(292.5 100 100)"/>
+<line x1="100" y1="30" x2="100" y2="38" transform="rotate(337.5 100 100)"/>
+</g>
+<circle cx="100" cy="100" r="48" fill="none" stroke="#c98a00" stroke-width="5"/>
+<circle cx="100" cy="100" r="36" fill="#ffc400" stroke="none"/>
+<circle cx="100" cy="100" r="15" fill="#f9a825" stroke="none"/>
+<path fill="none" stroke="#ffe082" stroke-width="8" d="M76.4 89A26 26 0 0 1 91.1 75.6"/>
+</g></g></g>
+<polygon class="sp s1" fill="#ffc400" stroke="#ffc400" stroke-width="3" points="30,18 34,30 46,34 34,38 30,50 26,38 14,34 26,30"/>
+<polygon class="sp s2" fill="#ffc400" stroke="#ffc400" stroke-width="3" points="172,40 175,48 183,51 175,54 172,62 169,54 161,51 169,48"/>
+<polygon class="sp s3" fill="#ffc400" stroke="#ffc400" stroke-width="3" points="166,150 170,162 182,166 170,170 166,182 162,170 150,166 162,162"/>
+</g>
+</svg>
+<div class="name">42 · رقاقة الكازينو</div>
+<div class="chips"><span class="c1">دخول</span><span class="c2">وسط المشهد</span><span class="c3">خروج</span></div>
+</div>
+<div class="bar"><button id="re" type="button">إعادة التشغيل</button></div>
+<script>
+var card=document.getElementById('card'),T;
+function run(){
+  clearTimeout(T);
+  var t=[[0,'idle'],[0,'enter'],[1000,'mid'],[4600,'exit'],[5300,'idle']],i=0;
+  (function step(){
+    var s=t[i];card.dataset.p=s[1];i++;
+    if(i<t.length){T=setTimeout(step,t[i][0]-s[0]);}
+    else{T=setTimeout(run,600);}
+  })();
+}
+card.addEventListener('click',run);
+document.getElementById('re').addEventListener('click',run);
+run();
+</script>
+</body>
+</html>
