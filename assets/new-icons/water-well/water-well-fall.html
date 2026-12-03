@@ -31,7 +31,7 @@ var cv=document.getElementById('cv'),c=cv.getContext('2d'),cap=document.getEleme
 var S=360,H=180,F=80,DPR=Math.min(window.devicePixelRatio||1,2);
 function fit(){S=Math.min(window.innerWidth-60,420);H=S/2;F=.45*H;cv.style.width=S+'px';cv.style.height=S+'px';cv.width=cv.height=Math.round(S*DPR);}
 fit();window.addEventListener('resize',fit);
-var DW=9,N=20,DZ=DW/N,CZ0=-2.4,CZE=8,TH=.8,TF=4.6,TS=TH+TF+.8,T=TS+7.2,t0=null,TAU=Math.PI*2;
+var DW=9,N=20,DZ=DW/N,CZ0=-2.4,CZE=DW-.28,TH=.8,TF=5.4,TS=TH+TF+.8,T=TS+8.6,t0=null,TAU=Math.PI*2;
 function ring(r,cw){c.beginPath();c.arc(H,H,r,0,TAU,cw);}
 function draw(t){
   var u=Math.min(Math.max((t-TH)/TF,0),1),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
@@ -69,7 +69,7 @@ function draw(t){
     var ts=imp[m][0],sp=(t-ts)/.5;
     if(sp>0&&sp<1){ring(wr*(.06+.12*sp),false);c.fillStyle='rgba(227,242,253,'+(.9*(1-sp))+')';c.fill();}
     for(var q=0;q<imp[m][1];q++){
-      var p=(t-ts-q*.3)/3;if(p<=0||p>=1)continue;
+      var p=(t-ts-q*.4)/3.6;if(p<=0||p>=1)continue;
       ring(wr*(.06+.94*Math.pow(p,.65)),false);
       c.strokeStyle='rgba(187,222,251,'+(.95*(1-p))+')';c.lineWidth=Math.max(.8,wr*.045*(1-p));c.stroke();
     }
@@ -79,7 +79,7 @@ function draw(t){
   var v=c.createRadialGradient(H,H,H*.2,H,H,H*1.15);
   v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,'+(.5*Math.min(1,u*1.6))+')');
   c.fillStyle=v;c.fillRect(0,0,S,S);
-  cap.textContent=t<TH?'نقف فوق البئر':(u<1?'نسقط نحو الداخل… والجدران تحيط بنا':(t<TS+.3?'توقفنا عند سطح الماء':'شيء سقط في الماء…'));
+  cap.textContent=t<TH?'نقف فوق البئر':(u<1?'نسقط نحو الداخل… والجدران تحيط بنا':(t<TS+.3?'اقتربنا حتى ملأ الماء الشاشة':'شيء سقط في الماء…'));
 }
 function frame(now){
   if(t0===null)t0=now;
