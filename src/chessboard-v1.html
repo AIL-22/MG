@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بيدق الشطرنج — لوح 2D</title>
+<style>
+:root{
+  --page:#EEF1F5; --ink:#1B2430; --muted:#5B6877;
+  --frame:#1F2A37; --light:#DCE4EC; --dark:#5A7691;
+  --pick:#F2B84B; --wp:#FFFFFF; --bp:#171A20; --line:#171A20;
+  --btn:#1F2A37; --btn-ink:#FFFFFF;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --page:#0F141B; --ink:#E7ECF2; --muted:#93A0AF;
+    --frame:#05080C; --light:#C9D4DF; --dark:#4A6580;
+    --btn:#E7ECF2; --btn-ink:#0F141B; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --page:#0F141B; --ink:#E7ECF2; --muted:#93A0AF;
+  --frame:#05080C; --light:#C9D4DF; --dark:#4A6580;
+  --btn:#E7ECF2; --btn-ink:#0F141B; color-scheme: dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; background:var(--page); color:var(--ink);
+  font-family:"Segoe UI","Noto Sans Arabic",Tahoma,system-ui,sans-serif;
+  display:flex; flex-direction:column; align-items:center; gap:16px; padding:20px 12px 28px;
+}
+h1{margin:0; font-size:1.35rem; font-weight:700}
+.status{margin:0; color:var(--muted); font-size:.95rem; min-height:1.4em}
+.board-wrap{
+  --size:min(94vw,560px); --sq:calc(var(--size)/8);
+  background:var(--frame); padding:calc(var(--size)*.025); border-radius:6px;
+}
+#board{
+  direction:ltr; width:var(--size); height:var(--size);
+  display:grid; grid-template-columns:repeat(8,1fr); grid-template-rows:repeat(8,1fr);
+}
+.sq{
+  position:relative; display:flex; align-items:center; justify-content:center;
+  background:var(--light); cursor:pointer; border:0; padding:0; margin:0;
+  font-size:calc(var(--sq)*.8); line-height:1; user-select:none; -webkit-tap-highlight-color:transparent;
+}
+.sq.d{background:var(--dark)}
+.sq.sel{background:var(--pick)}
+.sq.last::after{content:""; position:absolute; inset:0; background:rgba(242,184,75,.38)}
+.sq:focus-visible{outline:3px solid var(--ink); outline-offset:-3px; z-index:2}
+.pc{
+  font-family:"Segoe UI Symbol","Noto Sans Symbols 2","Noto Sans Symbols","Apple Symbols","DejaVu Sans",serif;
+  position:relative; z-index:1; -webkit-text-stroke:calc(var(--sq)*.028) var(--line);
+}
+.pc.w{color:var(--wp)} .pc.b{color:var(--bp); -webkit-text-stroke-color:#8FA3B8}
+.co{position:absolute; font-size:calc(var(--sq)*.2); font-weight:700; opacity:.85; z-index:1; font-family:system-ui,sans-serif}
+.co.f{left:4%; bottom:2%} .co.r{right:6%; top:3%}
+.sq .co{color:var(--dark)} .sq.d .co{color:var(--light)} .sq.sel .co{color:var(--frame)}
+.row{display:flex; gap:10px}
+button.act{
+  font:inherit; font-size:.95rem; padding:10px 18px; border-radius:8px; cursor:pointer;
+  background:var(--btn); color:var(--btn-ink); border:0;
+}
+button.act:focus-visible{outline:3px solid var(--pick); outline-offset:2px}
+</style>
+</head>
+<body>
+<h1>بيدق الشطرنج</h1>
+<p class="status" id="status" aria-live="polite"></p>
+<div class="board-wrap"><div id="board" role="grid" aria-label="لوح الشطرنج"></div></div>
+<div class="row">
+  <button class="act" id="flip" type="button">قلب اللوح</button>
+  <button class="act" id="reset" type="button">إعادة الترتيب</button>
+</div>
+<script>
+(function(){
+  var G={K:"\u265A",Q:"\u265B",R:"\u265C",B:"\u265D",N:"\u265E",P:"\u265F\uFE0E"};
+  var START="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR";
+  var board, sel=null, last=[], flipped=false, turn="w";
+  var el=document.getElementById("board"), st=document.getElementById("status");
+
+  function load(){
+    board=[]; START.split("/").forEach(function(r){
+      var row=[]; r.split("").forEach(function(c){
+        if(/\d/.test(c)){for(var i=0;i<+c;i++)row.push(null)}
+        else row.push({t:c.toUpperCase(),c:c===c.toUpperCase()?"w":"b"});
+      }); board.push(row);
+    });
+    sel=null; last=[]; turn="w"; render();
+  }
+  function render(){
+    el.innerHTML="";
+    for(var vr=0;vr<8;vr++)for(var vc=0;vc<8;vc++){
+      var r=flipped?7-vr:vr, c=flipped?7-vc:vc, p=board[r][c];
+      var b=document.createElement("button");
+      b.type="button";
+      b.className="sq"+((r+c)%2?" d":"")+(sel&&sel[0]===r&&sel[1]===c?" sel":"")
+        +(last.some(function(l){return l[0]===r&&l[1]===c})?" last":"");
+      b.dataset.r=r; b.dataset.c=c;
+      b.setAttribute("aria-label","abcdefgh"[c]+(8-r)+(p?" "+(p.c==="w"?"أبيض":"أسود"):""));
+      if(vc===0){var n=document.createElement("span");n.className="co r";n.textContent=8-r;b.appendChild(n)}
+      if(vr===7){var f=document.createElement("span");f.className="co f";f.textContent="abcdefgh"[c];b.appendChild(f)}
+      if(p){var s=document.createElement("span");s.className="pc "+p.c;s.textContent=G[p.t];b.appendChild(s)}
+      el.appendChild(b);
+    }
+    st.textContent=sel?"اختر الخانة التي تنقل إليها":(turn==="w"?"الدور: الأبيض":"الدور: الأسود");
+  }
+  el.addEventListener("click",function(e){
+    var b=e.target.closest(".sq"); if(!b)return;
+    var r=+b.dataset.r, c=+b.dataset.c, p=board[r][c];
+    if(!sel){ if(p&&p.c===turn){sel=[r,c]} render(); return; }
+    if(sel[0]===r&&sel[1]===c){sel=null; render(); return;}
+    if(p&&p.c===turn){sel=[r,c]; render(); return;}
+    board[r][c]=board[sel[0]][sel[1]]; board[sel[0]][sel[1]]=null;
+    last=[[sel[0],sel[1]],[r,c]]; sel=null; turn=turn==="w"?"b":"w"; render();
+  });
+  document.getElementById("flip").onclick=function(){flipped=!flipped; render()};
+  document.getElementById("reset").onclick=load;
+  load();
+})();
+</script>
+</body>
+</html>
