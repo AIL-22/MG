@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بيدق الشطرنج — لوح 3D</title>
+<style>
+:root{
+  --page:#EEF1F5; --ink:#1B2430; --muted:#5B6877;
+  --light:#C29A68; --dark:#6A4126; --frame:#3A2112; --side:#2B190D; --side2:#1F1209;
+  --btn:#1F2A37; --btn-ink:#FFFFFF; --focus:#F2B84B;
+  --S:min(84vw,500px); --T:calc(var(--S)*.075);
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --page:#0F141B; --ink:#E7ECF2; --muted:#93A0AF;
+    --light:#C29A68; --dark:#6A4126; --frame:#3A2112; --side:#2B190D; --side2:#1F1209;
+    --btn:#E7ECF2; --btn-ink:#0F141B; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --page:#0F141B; --ink:#E7ECF2; --muted:#93A0AF;
+  --light:#C29A68; --dark:#6A4126; --frame:#3A2112; --side:#2B190D; --side2:#1F1209;
+  --btn:#E7ECF2; --btn-ink:#0F141B; color-scheme: dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; background:var(--page); color:var(--ink);
+  font-family:"Segoe UI","Noto Sans Arabic",Tahoma,system-ui,sans-serif;
+  display:flex; flex-direction:column; align-items:center; gap:10px; padding:20px 12px 28px; overflow-x:hidden;
+}
+h1{margin:0; font-size:1.35rem; font-weight:700}
+.hint{margin:0; color:var(--muted); font-size:.92rem}
+.stage{
+  width:100%; height:calc(var(--S)*1.2); display:flex; align-items:center; justify-content:center;
+  perspective:1500px; touch-action:none; cursor:grab; user-select:none;
+}
+.stage:active{cursor:grabbing}
+.scene{
+  position:relative; width:var(--S); height:var(--S); transform-style:preserve-3d;
+  transform:rotateX(58deg) rotateZ(-32deg);
+}
+.shadow{
+  position:absolute; inset:6%; background:rgba(0,0,0,.45); filter:blur(22px);
+  transform:translateZ(calc(var(--T) * -1.6));
+}
+.top{
+  position:absolute; inset:0; background:repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 2px,transparent 2px 8px),var(--frame); padding:calc(var(--S)*.04);
+  transform:translateZ(0);
+}
+.top::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,0) 45%,rgba(0,0,0,.18));
+}
+.grid{
+  direction:ltr; width:100%; height:100%; display:grid;
+  grid-template-columns:repeat(8,1fr); grid-template-rows:repeat(8,1fr);
+}
+.grid div{background:repeating-linear-gradient(92deg,rgba(90,50,20,.04) 0 2px,transparent 2px 7px),var(--light)}
+.grid div.d{background:repeating-linear-gradient(88deg,rgba(0,0,0,.045) 0 2px,transparent 2px 6px),var(--dark)}
+.lb{
+  position:absolute; direction:ltr; font-size:calc(var(--S)*.026); font-weight:700;
+  color:var(--light); opacity:.8; display:flex; align-items:center; justify-content:center;
+  width:calc(var(--S)*.04); height:calc(var(--S)*.04);
+}
+.face{position:absolute; background:var(--side)}
+.f-front{left:0; top:100%; width:100%; height:var(--T); transform-origin:top; transform:rotateX(-90deg)}
+.f-back{left:0; top:calc(var(--T) * -1); width:100%; height:var(--T); transform-origin:bottom; transform:rotateX(90deg); background:var(--side2)}
+.f-left{left:calc(var(--T) * -1); top:0; width:var(--T); height:100%; transform-origin:right; transform:rotateY(-90deg); background:var(--side2)}
+.f-right{left:100%; top:0; width:var(--T); height:100%; transform-origin:left; transform:rotateY(90deg)}
+.row{display:flex; gap:10px; flex-wrap:wrap; justify-content:center}
+button.act{font:inherit; font-size:.95rem; padding:10px 18px; border-radius:8px; cursor:pointer; background:var(--btn); color:var(--btn-ink); border:0}
+button.act:focus-visible{outline:3px solid var(--focus); outline-offset:2px}
+@media (prefers-reduced-motion: no-preference){ .scene.anim{transition:transform .5s ease} }
+</style>
+</head>
+<body>
+<h1>بيدق الشطرنج — لوح 3D</h1>
+<p class="hint">اسحب اللوح لتدويره</p>
+<div class="stage" id="stage">
+  <div class="scene" id="scene">
+    <div class="shadow"></div>
+    <div class="face f-back"></div><div class="face f-left"></div>
+    <div class="face f-right"></div><div class="face f-front"></div>
+    <div class="top" id="top"><div class="grid" id="grid"></div></div>
+  </div>
+</div>
+<div class="row">
+  <button class="act" id="home" type="button">الزاوية الافتراضية</button>
+  <button class="act" id="flat" type="button">عرض علوي</button>
+  <button class="act" id="low" type="button">عرض جانبي</button>
+</div>
+<script>
+(function(){
+  var grid=document.getElementById("grid"), top=document.getElementById("top");
+  for(var r=0;r<8;r++)for(var c=0;c<8;c++){var d=document.createElement("div"); if((r+c)%2)d.className="d"; grid.appendChild(d);}
+  // إحداثيات على الإطار
+  var cols="abcdefgh";
+  for(var i=0;i<8;i++){
+    var p=(4+i*(92/8)+92/16)+"%";
+    var a=document.createElement("span"); a.className="lb"; a.textContent=cols[i];
+    a.style.left="calc("+p+" - var(--S)*.02)"; a.style.bottom="0"; top.appendChild(a);
+    var n=document.createElement("span"); n.className="lb"; n.textContent=8-i;
+    n.style.top="calc("+p+" - var(--S)*.02)"; n.style.left="0"; top.appendChild(n);
+  }
+  var scene=document.getElementById("scene"), stage=document.getElementById("stage");
+  var rx=58, rz=-32, drag=null;
+  function apply(anim){
+    scene.classList.toggle("anim",!!anim);
+    scene.style.transform="rotateX("+rx+"deg) rotateZ("+rz+"deg)";
+  }
+  stage.addEventListener("pointerdown",function(e){
+    drag={x:e.clientX,y:e.clientY,rx:rx,rz:rz}; stage.setPointerCapture(e.pointerId);
+  });
+  stage.addEventListener("pointermove",function(e){
+    if(!drag)return;
+    rz=drag.rz+(e.clientX-drag.x)*.5;
+    rx=Math.max(10,Math.min(88,drag.rx-(e.clientY-drag.y)*.4));
+    apply(false);
+  });
+  function end(){drag=null}
+  stage.addEventListener("pointerup",end); stage.addEventListener("pointercancel",end);
+  function go(a,b){rx=a; rz=b; apply(true)}
+  document.getElementById("home").onclick=function(){go(58,-32)};
+  document.getElementById("flat").onclick=function(){go(88,0)};
+  document.getElementById("low").onclick=function(){go(22,-20)};
+})();
+</script>
+</body>
+</html>
