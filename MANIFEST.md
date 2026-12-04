@@ -1,6 +1,7 @@
 # MANIFEST — feature/scene-06-card-flip
 
 - يُبنى على: `feature/scene-04-water-to-table` (كل ملفاته موجودة هنا أيضاً)
+- المشروع: `ace-of-clubs` (ملفه `projects/ace-of-clubs.md` على `main`)
 - التعليمات: `CLAUDE.md` على فرع `main` (المرجع الوحيد)
 - `PROGRESS.md` في هذا الفرع أرشيف قديم، لا يُقرأ إلا للضرورة
 - التعريفات أدناه مبنية على أسماء الملفات ومساراتها، وتُصحَّح عند الاستعمال (انظر AI_RULES.md)
@@ -11,7 +12,7 @@
 
 ## كل ما في الفرع (خريطة مختصرة، الموروث للمرجع فقط)
 - `assets/pictogram-pack/original-pack/icons/` — 41 أيقونة بيكتوغرام أصلية (SVG، viewBox 200×200) مرقمة 01–41 — مرجع الأسلوب
-- `assets/pictogram-pack/original-pack/pictogram-style-guide.md` — دليل أسلوب البيكتوغرام: المواصفات الإلزامية ولوحة الألوان وقائمة التحقق (ملخصه في DESIGN_RULES.md على main)
+- `assets/pictogram-pack/original-pack/pictogram-style-guide.md` — دليل أسلوب البيكتوغرام: المواصفات الإلزامية ولوحة الألوان وقائمة التحقق (ملخصه في shared/ICON_STYLE.md على main)
 - `assets/pictogram-pack/icons-static/` — 6 أيقونات ثابتة (نار، قلب، جرس، فكرة، ماء، نجمة) + preview.png معاينة لها
 - `assets/pictogram-pack/animated/` — pictogram-animated-v1.html — الأيقونات متحركة بـ CSS (دخول، وسط المشهد، خروج)
 - `assets/pictogram-pack/كيفية-تصميم-أيقونة-جديدة.md` — دليل بالعربية لتصميم وتحريك أيقونة جديدة وقواعد الألوان والتحريك
@@ -25,4 +26,4 @@
 - `assets/scenes/scene-04/` — المشهد 4: الماء يتبدد فتظهر طاولة خضراء ورزمة 13 ورقة (6 ثوان) — scene-04-water-to-table.html
 - `assets/scenes/scene-05/` — المشهد 5: 13 ورقة تنتشر معاً إلى قوس دائري — scene-05-card-fan.html (رفعه صاحب المشروع؛ موجود في هذا الفرع وليس له فرع مستقل)
 - `assets/scenes/scene-06/` — المشهد 6: بطاقة تنفصل وتنزلق للمركز وتنقلب لتظهر آص السباتي (6.4 ثانية) — scene-06-card-flip.html
-- `docs/scenes-storyboard.md` — الوصف الحركي والإخراجي للمشاهد الستة كما كتبه صاحب المشروع (المرجع الأصلي؛ ملخصه في SCENES.md على main)
+- `docs/scenes-storyboard.md` — الوصف الحركي والإخراجي للمشاهد الستة كما كتبه صاحب المشروع (المرجع الأصلي؛ ملخصه في projects/ace-of-clubs.md على main)
