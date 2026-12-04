@@ -89,6 +89,7 @@ var ids=c2.querySelectorAll('[id]');for(var k=0;k<ids.length;k++)ids[k].removeAt
 c2.style.left='177px';c2.style.top='540px';
 c2.querySelector('.ctilt').style.transform='rotateZ(-25deg) rotateX(35deg) scale(.9)';
 c2.querySelector('.cspin').style.animationDelay='-1.5s';
+c2.querySelector('.cspin').style.animationDirection='reverse';
 c1.parentNode.insertBefore(c2,c1.nextSibling);
 fit();addEventListener('resize',fit);
 bt.addEventListener('click',function(){var p=stg.classList.toggle('still');bt.textContent=p?'تشغيل الالتفاف':'تثبيت الوضعية'});
