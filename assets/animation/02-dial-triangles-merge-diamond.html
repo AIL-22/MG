@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الساعة الخضراء — تقاطع المثلثين السوداوين</title>
+<style>
+:root{--bg:#f4f5f6;--fg:#1c1f22;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101214;--fg:#e8eaec}}
+:root[data-theme="dark"]{--bg:#101214;--fg:#e8eaec}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;display:flex;align-items:center;justify-content:center}
+main{text-align:center;padding:24px;max-width:100%}
+svg{width:min(78vw,360px);height:auto;display:block;margin:0 auto 16px}
+p{margin:0;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<svg viewBox="0 0 200 200" role="img" aria-label="ساعة خضراء: مثلثان أسودان يتجه كل منهما نحو الآخر ويصير تقاطعهما معيّناً أخضر يحيط به الأسود">
+<defs><clipPath id="c"><circle cx="100" cy="100" r="62"/></clipPath></defs>
+<circle cx="100" cy="100" r="84" fill="#8f969c"/>
+<circle cx="100" cy="100" r="72" fill="#1c1f22"/>
+<g clip-path="url(#c)">
+<rect x="30" y="30" width="140" height="140" fill="#3ddc2a"/>
+<polygon id="l" points="" fill="#1c1f22"/>
+<polygon id="r" points="" fill="#1c1f22"/>
+<polygon id="m" points="" fill="#3ddc2a"/>
+</g>
+</svg>
+<p>المثلثان الأسودان يتقاطعان فيصير التقاطع معيّناً أخضر</p>
+</main>
+<script>
+(function(){
+var K=Math.tan(52*Math.PI/180),DX=160.1,DY=204.9,DMAX=62/K;
+var l=document.getElementById('l'),r=document.getElementById('r'),m=document.getElementById('m');
+var cl=function(v){return Math.max(0,Math.min(1,v))};
+var io=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+function draw(p){
+var d=DMAX*p,a=100+d,b=100-d;
+l.setAttribute('points',a+',100 '+(a-DX)+','+(100-DY)+' '+(a-DX)+','+(100+DY));
+r.setAttribute('points',b+',100 '+(b+DX)+','+(100-DY)+' '+(b+DX)+','+(100+DY));
+m.setAttribute('points',b+',100 100,'+(100-K*d)+' '+a+',100 100,'+(100+K*d));
+}
+function prog(t){
+if(t<.6)return 0;
+if(t<2.4)return io((t-.6)/1.8);
+if(t<4.4)return 1;
+if(t<6.2)return 1-io((t-4.4)/1.8);
+return 0;
+}
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){draw(1);return}
+var t0=performance.now();
+function frame(now){draw(prog(((now-t0)/1000)%7));requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
