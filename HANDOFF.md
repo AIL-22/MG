@@ -6,6 +6,7 @@
 | ورقة السباتي (مشاهد موشن: رقاقة تسقط في بئر ثم أوراق تنكشف عن آص السباتي) | `ace-of-clubs` | `projects/ace-of-clubs.md` | 9 فروع `feature/*` | بانتظار مراجعة المشهدين 5 و6 ودمج الفروع |
 | الايدي العائمة (الوصف يُكتب عند نهاية العمل) | `floating-hands` | `projects/floating-hands.md` | `floating-hands/setup` | جارٍ — مشهد 1 منجز، بانتظار شرح الفكرة والنردين |
 | الساعة الخضراء (الوصف يُكتب عند نهاية العمل) | `omnitrix` | `projects/omnitrix.md` | `omnitrix/setup`، `omnitrix/icon`، `omnitrix/animation` | جارٍ — الأنيميشن الأول بانتظار المراجعة |
+| بيدق الشطرنج — Pawn Clock (الوصف يكتبه Claude بعد فهم المشروع) | `pawn-clock` | `projects/pawn-clock.md` | `pawn-clock/setup` | جارٍ — بانتظار شرح الفكرة |
 
 (المشاريع الأخرى المشابهة تُضاف هنا بصف لكل مشروع، مع ملف في `projects/`.)
 
