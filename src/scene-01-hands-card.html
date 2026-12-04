@@ -99,9 +99,9 @@ c2.querySelector('.ctilt').style.transform='rotateZ(-25deg) rotateX(35deg) scale
 c2.querySelector('.cspin').style.animationDelay='-1.5s';
 c2.querySelector('.cspin').style.animationDirection='reverse';
 var spinCard=document.getElementById('spin'),sp1=c1.querySelector('.cspin'),sp2=c2.querySelector('.cspin'),hA=document.querySelector('.htop');
-var a0=0,a1=0,a2=90,last=null,BASE=60,PK=3,T0=1.89;
+var a0=0,a1=0,a2=90,last=null,BASE=60,PK=5,T0=1.89;
 function sm(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
-function mul(t){var u=t-T0;if(u<0)return 1;if(u<.25)return 1+(PK-1)*sm(u/.25);if(u<1.55)return 1+(PK-1)*(1-sm((u-.25)/1.3));return 1}
+function mul(t){var u=((t-T0)%3.5+3.5)%3.5,LO=.15;if(u<.2)return LO+(PK-LO)*sm(u/.2);if(u<2.6)return 1+(PK-1)*(1-sm((u-.2)/2.4));if(u<3.01)return 1;if(u<3.26)return 1-(1-LO)*sm((u-3.01)/.25);return LO}
 function tick(now){var dt=last==null?0:Math.min(.05,(now-last)/1000);last=now;
   if(stg.classList.contains('still')){a0=0;a1=0;a2=90;spinCard.style.transform='';sp1.style.transform='';sp2.style.transform=''}
   else{var an=hA.getAnimations(),t=an.length?(Number(an[0].currentTime)%3500)/1000:0,s=BASE*mul(t)*dt;a0+=s;a1+=s;a2-=s;
