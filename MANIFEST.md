@@ -8,6 +8,7 @@
 - `assets/animation/02-dial-triangles-merge-diamond-v2.html` — تصحيح للقطة الأولى: رأسا المثلثين الأسودين لا يلتقيان، بينهما عنق أخضر عرضه 8 (G=4)، ثم يقتربان ويتلامسان ويتقاطعان فيظهر المعيّن الأخضر
 - `assets/animation/02-dial-triangles-merge-diamond-v3.html` — الأسود أغمق: #0a0b0c بدل #1c1f22 (للقرص والمثلثين)، مع تغطية الخط الأخضر الرفيع على حافة الدائرة (قص المثلثين بدائرة r=63)
 - `assets/animation/02-dial-triangles-merge-diamond-v4.html` — إضافة أربع نقاط خضراء على الحلقة الرمادية (أعلى/أسفل/يمين/يسار) بحسب صورة المرجع: نتوء رمادي r=9.5، حلقة سوداء r=7، نقطة خضراء r=4.8
+- `assets/animation/02-dial-triangles-merge-diamond-v5.html` — النقاط الأربع أصغر قليلاً: نتوء r=8، حلقة سوداء r=5.8، نقطة خضراء r=3.9
 
 ## يعتمد على
 - شكل الأيقونة من `omnitrix/icon`: `assets/icons/01-omnitrix-dial-v4.svg` (نُسخت إحداثياته داخل الصفحة)
